@@ -1,0 +1,75 @@
+{
+    "host": "127.0.0.1",
+    "port": 5000,
+    "endpoints": [
+        {
+            "method": "GET",
+            "path": "/v1/me/albums",
+            "response": {
+                "items": [
+                    {
+                        "added_at": "2021-01-01T00:00:00Z",
+                        "album": {
+                            "album_type": "album",
+                            "artists": [
+                                {
+                                    "name": "Artist Name"
+                                }
+                            ],
+                            "id": "album_id",
+                            "images": [
+                                {
+                                    "url": "https://example.com/image.jpg"
+                                }
+                            ],
+                            "name": "Album Name",
+                            "release_date": "2020-12-31",
+                            "total_tracks": 10,
+                            "uri": "spotify:album:album_id"
+                        }
+                    }
+                ],
+                "limit": 20,
+                "next": null,
+                "offset": 0,
+                "previous": null,
+                "total": 1
+            },
+            "statusCode": 200
+        },
+        {
+            "method": "GET",
+            "path": "/v1/me/albums/:id",
+            "response": {
+                "added_at": "2021-01-01T00:00:00Z",
+                "album": {
+                    "album_type": "album",
+                    "artists": [
+                        {
+                            "name": "Artist Name"
+                        }
+                    ],
+                    "id": "{{.Params.id}}",
+                    "images": [
+                        {
+                            "url": "https://example.com/image.jpg"
+                        }
+                    ],
+                    "name": "Album Name",
+                    "release_date": "2020-12-31",
+                    "total_tracks": 10,
+                    "uri": "spotify:album:album_id"
+                }
+            }
+        },
+        {
+            "method": "POST",
+            "path": "/v1/me/albums",
+            "response": {
+                "message": "Album added successfully",
+                "title": "{{.Body.title}}"
+            },
+            "statusCode": 201
+        }
+    ]
+}
